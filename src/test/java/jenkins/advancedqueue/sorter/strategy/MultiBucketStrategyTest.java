@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.model.Queue;
 import hudson.util.ListBoxModel;
+import jenkins.advancedqueue.PrioritySorterConfiguration;
+import jenkins.advancedqueue.sorter.SorterStrategy;
 import jenkins.advancedqueue.sorter.SorterStrategyCallback;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -109,6 +111,56 @@ class MultiBucketStrategyTest extends MultiBucketStrategy {
         ListBoxModel items = descriptor.doUpdateDefaultPriorityItems("100");
         assertEquals(100, items.size());
         for (int i = 0; i < 100; i++) {
+            assertEquals(String.valueOf(i + 1), items.get(i).value);
+        }
+    }
+
+    @Test
+    void descriptorUsesConfiguredMultiBucketStrategy() {
+        PrioritySorterConfiguration configuration = PrioritySorterConfiguration.get();
+        SorterStrategy previousStrategy = configuration.getStrategy();
+        try {
+            configuration.setStrategy(new AbsoluteStrategy(7, 4));
+            MultiBucketStrategyDescriptor realDescriptor =
+                    j.jenkins.getDescriptorByType(AbsoluteStrategy.DescriptorImpl.class);
+
+            assertEquals(7, realDescriptor.getDefaultPrioritiesNumber());
+            assertEquals(4, realDescriptor.getDefaultPriority());
+            assertEquals(7, realDescriptor.doFillDefaultPriorityItems().size());
+        } finally {
+            configuration.setStrategy(previousStrategy);
+        }
+    }
+
+    @Test
+    void descriptorFallsBackToDefaultsWithoutMultiBucketStrategy() {
+        MultiBucketStrategyDescriptor descriptorWithoutStrategy = new MultiBucketStrategyDescriptor() {
+            @Override
+            public String getShortName() {
+                return "";
+            }
+
+            @Override
+            protected MultiBucketStrategy getStrategy() {
+                return null;
+            }
+        };
+
+        assertEquals(
+                MultiBucketStrategy.DEFAULT_PRIORITIES_NUMBER, descriptorWithoutStrategy.getDefaultPrioritiesNumber());
+        assertEquals(MultiBucketStrategy.DEFAULT_PRIORITY, descriptorWithoutStrategy.getDefaultPriority());
+        ListBoxModel items = descriptorWithoutStrategy.doFillDefaultPriorityItems();
+        assertEquals(MultiBucketStrategy.DEFAULT_PRIORITIES_NUMBER, items.size());
+        for (int i = 0; i < MultiBucketStrategy.DEFAULT_PRIORITIES_NUMBER; i++) {
+            assertEquals(String.valueOf(i + 1), items.get(i).value);
+        }
+    }
+
+    @Test
+    void doDefaultPriorityReturnsSameItemsAsDoUpdateDefaultPriorityItems() throws Exception {
+        ListBoxModel items = descriptor.doDefaultPriority("4");
+        assertEquals(4, items.size());
+        for (int i = 0; i < 4; i++) {
             assertEquals(String.valueOf(i + 1), items.get(i).value);
         }
     }
