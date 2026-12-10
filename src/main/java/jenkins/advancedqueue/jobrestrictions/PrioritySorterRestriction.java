@@ -61,6 +61,10 @@ public class PrioritySorterRestriction extends JobRestriction {
             return Messages.Priority_from_prioritySorter();
         }
 
+        public int getDefaultPriority() {
+            return PrioritySorterConfiguration.get().getStrategy().getDefaultPriority();
+        }
+
         public ListBoxModel doFillFromPriorityItems() {
             return PrioritySorterUtil.fillPriorityItems(
                     PrioritySorterConfiguration.get().getStrategy().getNumberOfPriorities());

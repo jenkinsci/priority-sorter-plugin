@@ -18,6 +18,7 @@ import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 class PrioritySorterRestrictionDescriptorTest {
 
     private static final int NUMBER_OF_PRIORITIES = 7;
+    private static final int DEFAULT_PRIORITY = 4;
 
     private PrioritySorterRestriction.DescriptorImpl descriptor;
     private SorterStrategy previousStrategy;
@@ -26,7 +27,7 @@ class PrioritySorterRestrictionDescriptorTest {
     void beforeEach(JenkinsRule j) {
         PrioritySorterConfiguration configuration = PrioritySorterConfiguration.get();
         previousStrategy = configuration.getStrategy();
-        configuration.setStrategy(new AbsoluteStrategy(NUMBER_OF_PRIORITIES, 4));
+        configuration.setStrategy(new AbsoluteStrategy(NUMBER_OF_PRIORITIES, DEFAULT_PRIORITY));
         descriptor = j.jenkins.getDescriptorByType(PrioritySorterRestriction.DescriptorImpl.class);
         assertNotNull(descriptor);
     }
@@ -39,6 +40,11 @@ class PrioritySorterRestrictionDescriptorTest {
     @Test
     void getDisplayName() {
         assertEquals(Messages.Priority_from_prioritySorter(), descriptor.getDisplayName());
+    }
+
+    @Test
+    void getDefaultPriorityReturnsConfiguredDefaultPriority() {
+        assertEquals(DEFAULT_PRIORITY, descriptor.getDefaultPriority());
     }
 
     @Test
