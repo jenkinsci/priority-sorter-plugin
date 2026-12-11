@@ -8,7 +8,7 @@
 	xmlns:f="/lib/form">
 
 	<j:if test="${descriptor.isUsed()}">
-		<f:optionalBlock name="useJobGroup" inline="true" checked="${instance.useJobGroup}" title="${%Include_this_job_in_a_job_group}">
+		<f:optionalBlock name="useJobGroup" inline="true" checked="${instance.useJobGroup}" title="${%Include_this_job_in_a_job_group}" help="${descriptor.getHelpFile('useJobGroup')}">
 			<f:entry title="${%Job_Group}" field="jobGroupName">
         <div class="jenkins-select">
           <select name="jobGroupName" class="jenkins-select__input">
