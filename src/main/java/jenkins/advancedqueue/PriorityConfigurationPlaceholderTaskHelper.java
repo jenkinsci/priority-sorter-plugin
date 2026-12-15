@@ -28,7 +28,8 @@ class PriorityConfigurationPlaceholderTaskHelper {
         if (ownerTask instanceof Job<?, ?> job) {
             ItemInfo itemInfo = QueueItemCache.get().getItem(job.getName());
             if (itemInfo != null) {
-                priorityCallback.setPrioritySelection(itemInfo.getPriority());
+                priorityCallback.setPrioritySelection(
+                        itemInfo.getPriority(), itemInfo.getJobGroupId(), itemInfo.getPriorityStrategy());
             } else {
                 if (PrioritySorterConfiguration.get() != null
                         && PrioritySorterConfiguration.get().getStrategy() != null) {
