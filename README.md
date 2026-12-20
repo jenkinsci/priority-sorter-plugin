@@ -74,6 +74,11 @@ name of the *Job Group*. This name will then be an available option on
 each job, providing an alternative "bottom-up" way to group jobs, rather
 than the default "top-down" approach of the other strategies.
 
+Select "Jobs matching a regular expression" to include jobs according to
+their full names, independently of Jenkins views. The expression must match
+the entire name, including folder names separated by `/`. For example,
+`.*-release` matches jobs with names ending in `-release`.
+
 ## Priority Strategies
 
 It is possible to assign the priority, based on different *Priority
