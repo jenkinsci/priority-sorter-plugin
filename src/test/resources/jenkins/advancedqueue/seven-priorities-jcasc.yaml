@@ -1,0 +1,18 @@
+unclassified:
+  priorityConfiguration:
+    jobGroups:
+    - description: "Group 1 - user priority four of seven"
+      jobGroupStrategy: "allJobs"
+      priority: -1
+      priorityStrategies:
+      - buildParameterStrategy:
+          parameterName: "PRIORITY"
+      - userIdCauseStrategy:
+          priority: 4
+      usePriorityStrategies: true
+  prioritySorterConfiguration:
+    onlyAdminsMayEditPriorityConfiguration: true
+    strategy:
+      absoluteStrategy:
+        defaultPriority: 5
+        numberOfPriorities: 7

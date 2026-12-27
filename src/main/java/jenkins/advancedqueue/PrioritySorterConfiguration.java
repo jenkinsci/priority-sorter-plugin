@@ -43,8 +43,10 @@ import jenkins.advancedqueue.sorter.strategy.MultiBucketStrategy;
 import jenkins.advancedqueue.util.PrioritySorterUtil;
 import jenkins.model.GlobalConfiguration;
 import jenkins.model.Jenkins;
+import net.sf.json.JSONObject;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
+import org.kohsuke.stapler.StaplerRequest2;
 
 /**
  * @author Magnus Sandberg
@@ -123,6 +125,23 @@ public class PrioritySorterConfiguration extends GlobalConfiguration {
         return FormValidation.ok();
     }
 
+    @Override
+    public boolean configure(StaplerRequest2 req, JSONObject json) throws FormException {
+        // Not done in setStrategy, configuration as code calls it with priorities that already use the new range
+        int prevNumberOfPriorities = strategy.getNumberOfPriorities();
+        SorterStrategy newStrategy = req.bindJSON(SorterStrategy.class, json.getJSONObject("strategy"));
+        FormValidation numberOfPrioritiesCheck =
+                doCheckNumberOfPriorities(String.valueOf(newStrategy.getNumberOfPriorities()));
+        if (numberOfPrioritiesCheck.kind != FormValidation.Kind.OK) {
+            throw new FormException(numberOfPrioritiesCheck.getMessage(), "numberOfPriorities");
+        }
+        boolean result = super.configure(req, json);
+        if (strategy.getNumberOfPriorities() != prevNumberOfPriorities) {
+            updatePriorities(prevNumberOfPriorities);
+        }
+        return result;
+    }
+
     private void updatePriorities(int prevNumberOfPriorities) {
         // Shouldn't really by a permission problem when getting here but
         // to be on the safe side
@@ -170,7 +189,6 @@ public class PrioritySorterConfiguration extends GlobalConfiguration {
 
     @DataBoundSetter
     public void setStrategy(SorterStrategy strategy) {
-        updatePriorities(strategy.getNumberOfPriorities());
         this.strategy = strategy;
         save();
     }
