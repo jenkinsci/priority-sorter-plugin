@@ -304,6 +304,9 @@ public class PriorityConfiguration extends GlobalConfiguration implements RootAc
             List<JobGroup.PriorityStrategyHolder> priorityStrategies = jobGroup.getPriorityStrategies();
             for (JobGroup.PriorityStrategyHolder priorityStrategy : priorityStrategies) {
                 PriorityStrategy strategy = priorityStrategy.getPriorityStrategy();
+                if (strategy == null) {
+                    continue;
+                }
                 priorityCallback.addDecisionLog(
                         3, "Evaluating strategy [" + strategy.getDescriptor().getDisplayName() + "] ...");
                 if (strategy.isApplicable(item)) {
