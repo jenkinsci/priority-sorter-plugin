@@ -57,8 +57,9 @@ public class UpstreamCauseStrategy extends AbstractDynamicPriorityStrategy {
     private UpstreamCause getUpstreamCause(@NonNull Queue.Item item) {
         List<Cause> causes = item.getCauses();
         for (Cause cause : causes) {
-            if (cause.getClass() == UpstreamCause.class) {
-                return (UpstreamCause) cause;
+            // Pipeline's build step uses a subclass of UpstreamCause
+            if (cause instanceof UpstreamCause upstreamCause) {
+                return upstreamCause;
             }
         }
         return null;
