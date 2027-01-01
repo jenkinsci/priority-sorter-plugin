@@ -153,6 +153,9 @@ public class PrioritySorterConfiguration extends GlobalConfiguration {
                         prevNumberOfPriorities, strategy.getNumberOfPriorities(), jobGroup.getPriority()));
                 List<PriorityStrategyHolder> priorityStrategies = jobGroup.getPriorityStrategies();
                 for (PriorityStrategyHolder priorityStrategyHolder : priorityStrategies) {
+                    if (priorityStrategyHolder.getPriorityStrategy() == null) {
+                        continue;
+                    }
                     priorityStrategyHolder
                             .getPriorityStrategy()
                             .numberPrioritiesUpdates(prevNumberOfPriorities, strategy.getNumberOfPriorities());
