@@ -170,8 +170,9 @@ public class PrioritySorterConfiguration extends GlobalConfiguration {
 
     @DataBoundSetter
     public void setStrategy(SorterStrategy strategy) {
-        updatePriorities(strategy.getNumberOfPriorities());
+        int previousNumberOfPriorities = this.strategy.getNumberOfPriorities();
         this.strategy = strategy;
+        updatePriorities(previousNumberOfPriorities);
         save();
     }
 
