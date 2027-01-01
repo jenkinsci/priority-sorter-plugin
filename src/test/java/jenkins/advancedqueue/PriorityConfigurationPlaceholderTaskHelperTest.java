@@ -169,7 +169,7 @@ class PriorityConfigurationPlaceholderTaskHelperTest {
         @Override
         public PriorityConfigurationCallback setPrioritySelection(
                 int priority, int jobGroupId, PriorityStrategy reason) {
-            throw new UnsupportedOperationException("Not supported.");
+            return setPrioritySelection(priority);
         }
 
         @Override
